@@ -83,7 +83,7 @@
       if (Date.now() < holdUntil) return true;                 // the account is changing: the old copy in the browser stays as it was
       return local.set(PREFIX + key, JSON.stringify({ pid, tab: TAB, t, data: JSON.parse(s) }));
     },
-    /** send to the cloud now (a purchase, a finished room, a restart of the page); never waits for more than 3 seconds */
+    /** send to the cloud now (a finished room, a restart of the page); never waits for more than 3 seconds */
     flush() { return Promise.race([push(), pause(3000).then(() => false)]); },
     async remove(key) {
       cache[key] = wait[key] = null; last[key] = ''; local.del(PREFIX + key);

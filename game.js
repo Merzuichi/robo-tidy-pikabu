@@ -1367,7 +1367,7 @@ window.startGame = function () {
     var i = Math.min(save.unlocked - 1, LEVELS.length - 1);
     $('mRoom').textContent = (i + 1) + ' · ' + (LEVELS[i].name[LANG] || LEVELS[i].name.en);
     $('tStars').textContent = starSum(0, LEVELS.length) + '/' + LEVELS.length * 3;
-    $('mFree').classList.toggle('hidden', !Ads.canReward || !save.done); storeButtons(); // no offers before the first room
+    $('mFree').classList.toggle('hidden', !Ads.canReward || !save.done); // no offers before the first room
   }
   var adHold = false;
   function canRevive() { return Ads.canReward && !lv.usedJump && !lv.usedTime && save.failStreak % 2 === 1; }
@@ -1425,7 +1425,7 @@ window.startGame = function () {
     showScreen('shop');
   }
   function renderShop() {
-    refreshCoins(); $('sFree').classList.toggle('hidden', !Ads.canReward); storeButtons();
+    refreshCoins(); $('sFree').classList.toggle('hidden', !Ads.canReward);
     var grid = $('shopGrid'); grid.innerHTML = '';
     UPG_KEYS.forEach(function (k) {
       var lvl = save.upg[k], maxed = lvl >= COST.length, cost = price(COST[lvl] || 0);
@@ -1480,20 +1480,6 @@ window.startGame = function () {
   on('mShop', function () { openShop('menu'); });
   on('mHome', function () { refreshCoins(); showScreen('menu'); });
   on('mSet', function () { showScreen('settings'); }); on('settingsX', function () { showScreen('menu'); });
-  var storeFrom = 'menu';
-  function storeButtons() { $('mStore').classList.toggle('hidden', !Store.ready || !save.done); $('sStore').classList.toggle('hidden', !Store.ready); }
-  function openStore(from) {
-    storeFrom = from; refreshCoins(); var grid = $('storeGrid'); grid.innerHTML = '';
-    Store.goods.forEach(function (p) {
-      var g = Store.good(p.id), own = g.noAds && save.noAds, card = document.createElement('div'), coin = '<img src="assets/img/coin.webp" alt="">'; card.className = 'card';
-      card.innerHTML = '<div class="ci pile' + (g.coins > 1000 ? ' many' : '') + '">' + (g.noAds ? ic('video') + '<img class="no" src="assets/img/i_close.webp" alt="">' : g.coins > 1000 ? coin + coin + coin + coin + coin : coin) + '</div><div class="cn">' + (g.noAds ? L.no_ads : L.coins_n.replace('{n}', g.coins)) + '</div>' + (g.noAds ? '<div class="cd">' + L.no_ads_d + '</div>' : '');
-      var b = document.createElement('button'); b.className = 'btn ' + (own ? '' : 'green'); b.textContent = own ? L.bought : p.formattedPrice; b.disabled = !!own;
-      b.onclick = function () { Sfx.click(); Store.buy(p.id).then(function (r) { if (r === 'ok') { Sfx.fanfare(); confetti(); toast(L.thanks, true); openStore(storeFrom); } else if (r === 'fail') toast(L.pay_failed); }); };
-      card.appendChild(b); grid.appendChild(card);
-    });
-    showScreen('store');
-  }
-  on('mStore', function () { openStore('menu'); }); on('sStore', function () { openStore('shop'); }); on('storeX', function () { if (storeFrom === 'shop') openShop(shopReturn); else showScreen('menu'); });
   function freeCoins() { Ads.rewarded('shop').then(function (ok) { if (!ok) { adFailed(); return; } save.coins += 30; persist(); Sfx.claim(); confetti(); renderShop(); }); }
   on('sFree', freeCoins); on('mFree', freeCoins);
   function toggleSound() { save.sound = !save.sound; Sfx.setSound(save.sound); persist(); soundLabels(); }
@@ -1586,7 +1572,6 @@ window.startGame = function () {
     suck: function (cv, s, x, y) { robot.gulp = Math.min(1, robot.gulp + 0.3); particles.push({ kind: 'fluff', x: x, y: y, vx: 0, vy: 0, life: 0, max: 0.36, size: s, cv: cv, d: hypot(x - robot.x, y - robot.y), a: Math.atan2(y - robot.y, x - robot.x) }); } });
   Meta.init({ save: save, persist: persist, L: L, LANG: LANG, showScreen: showScreen, refreshCoins: refreshCoins, toast: toast, confetti: confetti, adFailed: adFailed, price: price });
   goMenu();
-  Store.init({ save: save, persist: persist, refreshCoins: refreshCoins }).then(storeButtons);
   requestAnimationFrame(frame);
   SDK.gameReady();
   Meta.bootFlow();

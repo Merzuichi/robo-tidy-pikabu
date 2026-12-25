@@ -22,7 +22,7 @@
     stubSeconds: { interstitial: 2, rewarded: 3 },
   };
   const KIND = { loading: 'preloader', interstitial: 'fullscreen', rewarded: 'rewarded' };
-  let busy = false, noAds = false, offUntil = 0, loadingShown = false, lastAd = -1e9;
+  let busy = false, offUntil = 0, loadingShown = false, lastAd = -1e9;
   const stats = { loading: 0, interstitial: 0, rewarded: 0, granted: 0, failed: 0 };
   const L = { pause: [], resume: [], mute: [], unmute: [] };
   const emit = (e) => L[e].forEach((f) => { try { f(); } catch (x) { console.warn('[ads]', x); } });
@@ -79,8 +79,6 @@
   window.Ads = {
     config: CONFIG, stats,
     get busy() { return busy; },
-    /** the player bought "no ads": rewarded videos stay, they are a choice */
-    get noAds() { return noAds; }, set noAds(v) { noAds = !!v; },
     /** false → hide every "watch a video" button */
     get canReward() {
       if (SDK.platform === 'stub') return CONFIG.stub && test !== 'off';
@@ -89,12 +87,12 @@
     on(e, f) { L[e].push(f); },
     async rewarded() { const ok = await run('rewarded'); if (ok) stats.granted++; return ok; },
     interstitial(placement, playedSeconds, levelsDone) {
-      if (noAds || playedSeconds < CONFIG.graceSeconds || levelsDone < CONFIG.graceLevels || now() - lastAd < CONFIG.gapSeconds) return Promise.resolve(false);
+      if (playedSeconds < CONFIG.graceSeconds || levelsDone < CONFIG.graceLevels || now() - lastAd < CONFIG.gapSeconds) return Promise.resolve(false);
       if (!SDK.pkb && SDK.platform !== 'stub') return Promise.resolve(false);
       return run('interstitial');
     },
     loading() {
-      if (noAds || !CONFIG.loadingAd || loadingShown || !SDK.pkb) return Promise.resolve(false);
+      if (!CONFIG.loadingAd || loadingShown || !SDK.pkb) return Promise.resolve(false);
       loadingShown = true;
       return run('loading');
     },

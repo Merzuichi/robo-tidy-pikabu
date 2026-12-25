@@ -1,6 +1,6 @@
 /* Platform layer for Pikabu Games: SDK start, language, lifecycle signals.
  * Docs: https://games.pikabu.ru/sdk/docs
- * Ads live in ads.js, saves in save.js, purchases in store.js; the game never talks to the portal directly.
+ * Ads live in ads.js, saves in save.js; the game never talks to the portal directly.
  * platform: 'pikabu' = the portal answered, 'none' = inside a page but without the portal, 'stub' = opened directly. */
 (function () {
   'use strict';
@@ -35,7 +35,7 @@
     gameReady() { if (pkb && !started) { started = true; quiet(() => pkb.gameStarted()); } }, // after this call the start ad is not allowed
     gameplayStart() {}, gameplayStop() {},                     // the portal has no such signals
 
-    /** The portal has no event for its own windows (sign-in, payment): they take the focus away from the game. */
+    /** The portal has no event for its own windows (sign-in): they take the focus away from the game. */
     onPortal(pause, audio) {
       if (!pkb) return;
       let held = false, timer = 0;

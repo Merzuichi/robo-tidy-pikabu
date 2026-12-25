@@ -270,11 +270,6 @@ i.coin { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -
 .tg .lg { flex: none; padding: .3rem 1rem .4rem; border-radius: 99px; background: linear-gradient(#8d4ee9, #6e37bb); color: #fff; font-size: 1.05rem; font-weight: 900; box-shadow: 0 .16rem 0 #3e1c6b; }
 @media (max-aspect-ratio: 95/100) and (max-height: 720px) { .skin .btn { min-height: 46px; } }
 
-/* purchases */
-.page .store-grid, .store-grid { grid-template-columns: repeat(3, 1fr) !important; } #store .panel { max-width: 44rem; } .store-grid .cd { min-height: 0 !important; } .store-grid .card { padding: .8rem .5rem; } .store-grid .cn { font-size: 1.15rem; text-align: center; }
-.pile { position: relative; height: 4.6rem; width: 6.4rem; display: flex; align-items: center; justify-content: center; } .pile img { width: 3.6rem; height: 3.6rem; object-fit: contain; } .pile.many img { position: absolute; width: 2.8rem; height: 2.8rem; }
-.pile.many img:nth-child(1) { left: .8rem; bottom: .1rem; } .pile.many img:nth-child(2) { right: .8rem; bottom: .1rem; } .pile.many img:nth-child(3) { left: 1.8rem; bottom: 0; } .pile.many img:nth-child(4) { left: 1.1rem; top: 0; } .pile.many img:nth-child(5) { right: 1.1rem; top: .1rem; }
-.pile .no { position: absolute; right: .9rem; bottom: .2rem; width: 1.9rem; height: 1.9rem; }
 .reload-note { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(43,20,71,.82); } .reload-note p { font-size: 1.2rem; text-align: center; }
 @media (max-aspect-ratio: 95/100) and (max-width: 480px) { .skin .cn { font-size: .86rem !important; white-space: nowrap; letter-spacing: -.01em; } #shop .row .btn { min-height: 47px !important; } }
 @media (max-aspect-ratio: 95/100) and (min-width: 440px) and (max-width: 520px) and (max-height: 860px) { .page .skin-cv { width: 2.6rem !important; } .page .skin { padding-bottom: .1rem !important; } }

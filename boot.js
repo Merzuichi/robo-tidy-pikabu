@@ -10,5 +10,5 @@
   SDK.init().then(function () { return Save.init(); }).then(function () {
     var font = document.fonts ? Promise.race([document.fonts.load('900 20px Nunito', 'AЯ'), new Promise(function (r) { setTimeout(r, 2500); })]) : 0;
     return Promise.all([pics, font]);
-  }).then(function () { Ads.noAds = !!(Save.load('save_v1') || {}).noAds; return Ads.loading(); }).then(function () { startGame(); document.getElementById('boot').remove(); });
+  }).then(function () { return Ads.loading(); }).then(function () { startGame(); document.getElementById('boot').remove(); });
 })();
