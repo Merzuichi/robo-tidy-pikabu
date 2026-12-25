@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#6e37bb">
+<title>Робо-Чистюля</title>
+<link rel="icon" href="assets/img/i_robot.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="scene"><canvas id="robo"></canvas><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div id="hud" class="hidden">
+  <div class="cap coins"><img src="assets/img/i_coin.webp" alt=""><span id="tCoins">0</span></div>
+  <div class="gauges">
+    <div class="gauge" id="gBin"><span class="ring"><img src="assets/img/i_bin.webp" alt=""></span><span>0%</span></div>
+    <div class="gauge" id="gBat"><span class="ring"><img src="assets/img/i_battery.webp" alt=""></span><span>100%</span></div>
+  </div>
+  <div class="plaque" id="hTime"><img src="assets/img/i_time.webp" alt=""><span id="tTime">0:00</span></div>
+  <div class="goal"><div class="bar"><i id="bClean"></i></div><span id="tClean">0%</span>
+    <span class="hs"><img id="hs0" src="assets/img/i_star.webp" alt=""><img id="hs1" src="assets/img/i_star.webp" alt=""><img id="hs2" src="assets/img/i_star.webp" alt=""></span></div>
+  <div class="right">
+    <button id="btnSound" class="rnd" aria-label="sound"></button>
+    <button id="btnPause" class="rnd red" aria-label="pause" data-ic="pause"></button>
+  </div>
+  <div id="bagWarn" class="hidden"><img src="assets/img/i_bin.webp" alt=""><span data-t="bin_full"></span></div>
+  <button id="btnDone" class="btn green hidden" data-t="done">Done</button>
+</div>
+
+<div id="intro" class="hidden"><div class="intro-room" id="introRoom"></div><div class="intro-name" id="introName"></div><div class="intro-tip" id="introTip"></div></div>
+<div id="tutor" class="hidden"><div id="tutPic"></div><div id="tutText"></div><button id="tutSkip" class="btn small ghost" data-t="skip">Skip</button></div>
+<div id="toast" class="hidden"></div>
+
+<div id="topbar">
+  <div class="cap stars-all"><img src="assets/img/i_star.webp" alt=""><span id="tStars">0/90</span></div>
+  <div class="cap purse"><img src="assets/img/i_coin.webp" alt=""><span class="coinsVal">0</span></div>
+  <button class="rnd" id="mSet" aria-label="settings"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="#6e37bb"><rect x="20" y="3" width="8" height="42" rx="2.5"/><rect x="20" y="3" width="8" height="42" rx="2.5" transform="rotate(45 24 24)"/><rect x="20" y="3" width="8" height="42" rx="2.5" transform="rotate(90 24 24)"/><rect x="20" y="3" width="8" height="42" rx="2.5" transform="rotate(135 24 24)"/><circle cx="24" cy="24" r="15"/></g><circle cx="24" cy="24" r="6.5" fill="#ffffff"/></svg></button>
+</div>
+<div id="menu" class="screen hidden">
+  <div class="menu-top"><h1 class="logo"><span data-t="title">Robo Tidy</span></h1><p class="sub" data-t="subtitle"></p></div>
+  <div class="side left">
+    <button class="mbtn" id="mDaily" data-ic="gift"><span data-t="m_daily"></span></button>
+    <button class="mbtn" id="mWheel" data-ic="wheel"><span data-t="m_wheel"></span></button>
+  </div>
+  <div class="side rightside"><button class="mbtn adbtn" id="mFree" data-ic="video"><span><i class="coin"></i>+30</span></button><button class="mbtn hidden" id="mStore" data-ic="coin"><span data-t="m_store"></span></button></div>
+  <button class="btn huge green" id="mPlay" data-ic="play"><span><b data-t="play">Play</b><small id="mRoom"></small></span></button>
+</div>
+<div id="nav">
+  <button class="nv" id="mShop" data-p="shop" data-ic="shop"><span data-t="shop"></span></button>
+  <button class="nv" id="mSkins" data-p="skins" data-ic="robot"><span data-t="m_skins"></span></button>
+  <button class="nv" id="mHome" data-p="menu" data-ic="home"><span data-t="home"></span></button>
+  <button class="nv" id="mLevels" data-p="levels" data-ic="clean"><span data-t="levels"></span></button>
+  <button class="nv" id="mQuests" data-p="quests" data-ic="quest"><span data-t="m_quests"></span></button>
+</div>
+
+<div id="settings" class="screen hidden">
+  <div class="panel narrow"><button class="x" id="settingsX" data-ic="close"></button>
+    <h2 class="plq" data-t="settings">Settings</h2>
+    <button class="tg" id="mSound"></button><button class="tg" id="mMusic"></button><button class="tg" id="mLang"></button>
+  </div>
+</div>
+
+<div id="levels" class="screen hidden">
+  <div class="panel wide"><button class="x" id="levelsX" data-ic="close"></button>
+    <h2 class="plq" data-t="levels">Rooms</h2>
+    <div class="tabs"><button class="tab" id="tabDay" data-ic="clean"><span data-t="chapter1"></span><em id="dayStars"></em></button><button class="tab" id="tabNight" data-ic="moon"><span data-t="chapter2"></span><em id="nightStars"></em></button></div>
+    <div id="levelGrid" class="level-grid"></div>
+  </div>
+</div>
+
+<div id="shop" class="screen hidden">
+  <div class="panel wide"><button class="x" id="shopX" data-ic="close"></button>
+    <h2 class="plq" data-t="shop">Workshop</h2>
+    <div class="cap inl"><img src="assets/img/i_coin.webp" alt=""><span class="coinsVal">0</span></div>
+    <div id="shopGrid" class="shop-grid"></div>
+    <div class="row">
+      <button class="btn purple adbtn" id="sFree" data-ic="video"><span data-t="free_coins"></span></button>
+      <button class="btn green hidden" id="sStore" data-ic="coin"><span data-t="store"></span></button>
+    </div>
+  </div>
+</div>
+
+<div id="store" class="screen hidden">
+  <div class="panel wide"><button class="x" id="storeX" data-ic="close"></button>
+    <h2 class="plq" data-t="store"></h2>
+    <div class="cap inl"><img src="assets/img/i_coin.webp" alt=""><span class="coinsVal">0</span></div>
+    <div id="storeGrid" class="shop-grid store-grid"></div>
+    <p class="sub" data-t="store_note"></p>
+  </div>
+</div>
+
+<div id="result" class="screen hidden">
+  <div class="panel" id="rWin"><button class="x" id="resultX" data-ic="close"></button>
+    <h2 class="ribbon" id="rTitle"></h2>
+    <img class="lostcat" src="assets/img/catsit.webp" alt="">
+    <div class="stars" id="rStars"><span><img src="assets/img/i_star.webp" alt=""></span><span><img src="assets/img/i_star.webp" alt=""></span><span><img src="assets/img/i_star.webp" alt=""></span></div>
+    <div class="r-pct" id="rPct">0%</div>
+    <div class="r-lines" id="rLines"></div>
+    <div class="cap inl r-total"><img src="assets/img/i_coin.webp" alt="">+<span id="rTotal">0</span></div>
+    <div class="row main">
+      <button class="btn purple" id="rX2">x2</button>
+      <button class="btn green" id="rNext" data-t="next">Next</button>
+    </div>
+    <div class="row foot">
+      <button class="mbtn" id="rMenu" data-ic="home"><span data-t="home">Home</span></button>
+      <button class="mbtn" id="rRetry" data-ic="retry"><span data-t="retry">Retry</span></button>
+      <button class="mbtn" id="rShop" data-ic="shop"><span data-t="shop">Workshop</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="panel narrow"><button class="x" id="pauseX" data-ic="close"></button>
+    <h2 class="plq" data-t="pause">Paused</h2>
+    <button class="btn big green" id="pResume" data-ic="play"><span data-t="resume">Resume</span></button>
+    <div class="row"><button class="btn" id="pRestart" data-ic="retry"><span data-t="restart">Restart</span></button><button class="btn" id="pMenu" data-ic="home"><span data-t="menu">Menu</span></button></div>
+    <button class="tg" id="pSound"></button><button class="tg" id="pMusic"></button>
+  </div>
+</div>
+
+<div id="modal" class="screen hidden">
+  <div class="panel narrow"><button class="x" id="modalX" data-ic="close"></button>
+    <div class="modal-ico" id="moIco"></div>
+    <h2 id="moTitle"></h2>
+    <p class="sub" id="moText"></p>
+    <div class="row main"><button class="btn purple" id="moA"></button><button class="btn green" id="moB"></button></div>
+  </div>
+</div>
+
+<div id="boot"><img src="assets/img/i_robot.webp" alt=""><div class="bootbar"><i id="bootBar"></i></div></div>
+
+<script src="assets/img/index.js"></script>
+<script src="sdk.js"></script>
+<script src="save.js"></script>
+<script src="ads.js"></script>
+<script src="store.js"></script>
+<script src="i18n.js"></script>
+<script src="audio.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="meta.js"></script>
+<script src="live.js"></script>
+<script src="game.js"></script>
+<script src="lobby.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
